@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Categoria {
+  id        Int      @id @default(autoincrement())
+  nome      String
+  descricao String?
+  icone     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  pontos PontoColeta[]
+}
+
+model PontoColeta {
+  id          Int      @id @default(autoincrement())
+  nome        String
+  endereco    String
+  cidade      String
+  estado      String
+  cep         String?
+  telefone    String?
+  email       String?
+  horario     String?
+  latitude    Float?
+  longitude   Float?
+  descricao   String?
+  ativo       Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  categoriaId Int
+  categoria   Categoria @relation(fields: [categoriaId], references: [id])
+
+  descartes Descarte[]
+}
+
+model Descarte {
+  id            Int      @id @default(autoincrement())
+  nomeUsuario   String
+  emailUsuario  String?
+  item          String
+  quantidade    Int      @default(1)
+  observacao    String?
+  dataDescarte  DateTime @default(now())
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  pontoColetaId Int
+  pontoColeta   PontoColeta @relation(fields: [pontoColetaId], references: [id])
+}
